@@ -1,4 +1,4 @@
-import { useState, useContext, createContext, useMemo } from "react";
+const { useState, useContext, createContext, useMemo } = React;
 
 // ─── Design tokens ───────────────────
 const T = {
@@ -1016,7 +1016,7 @@ function RegisterPage({ onBack, onSuccess }) {
 // ─── ROOT APP ─────────────────────────────────────────────────────────────────
 // ═══════════════════════════════════════════════════════════════════════════════
 
-export default function App() {
+function App() {
   const [users, setUsers] = useState(SEED_USERS);
   const [stores, setStores] = useState(SEED_STORES);
   const [ratings, setRatings] = useState(SEED_RATINGS);
@@ -1075,3 +1075,6 @@ export default function App() {
     </AppCtx.Provider>
   );
 }
+
+// Expose the App component to the browser environment
+window.StoreRating = App;
